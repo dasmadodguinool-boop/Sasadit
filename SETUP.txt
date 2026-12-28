@@ -1,0 +1,31 @@
+SASDADIT — SETUP GUIDE
+
+This project is a real shared file-sharing website frontend. To make uploads visible
+to everyone on different devices, connect it to a Supabase project (free tier may
+be available; check current limits/pricing).
+
+1. Create a project at https://supabase.com/
+2. In Project Settings → API, copy:
+   - Project URL
+   - anon/public key
+3. Open index.html and replace:
+   YOUR_SUPABASE_PROJECT_URL
+   YOUR_SUPABASE_ANON_KEY
+   with those two values.
+   The anon/public key is designed for browser use. NEVER put a service_role key here.
+4. In Supabase → SQL Editor, run the contents of supabase-setup.sql.
+5. Publish the folder using a static website host such as Netlify, Vercel, or
+   GitHub Pages. Upload index.html (and this guide if desired).
+6. Open the published site. Upload a test file, then open the site on another
+   device/browser to verify it appears and downloads.
+
+PUBLIC ACCESS WARNING
+This configuration intentionally allows anonymous visitors to list, upload,
+and download files in one public bucket. Anyone can access uploaded files.
+Do not use it for confidential material. Public anonymous uploads can be abused;
+monitor usage and disable the bucket/policies if needed. The frontend limits
+individual files to 25 MB, but client-side limits can be bypassed. For a public
+production service, add server-side rate limits, moderation/reporting, malware
+scanning, quotas, and abuse prevention before opening it to everyone.
+
+No user accounts are required by this setup.
